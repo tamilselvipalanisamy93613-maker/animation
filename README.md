@@ -37,232 +37,292 @@ Registeration Number : 212225040460
 ## activity_main.xml:
 ```
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:gravity="center"
-    android:padding="20dp"
-    android:background="#ECEFF1">
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Animation App"
-        android:textSize="26sp"
-        android:textStyle="bold"
-        android:textColor="#FFFFFF"
-        android:gravity="center"
-        android:padding="15dp"
-        android:background="#455A64"
-        android:layout_marginBottom="20dp"/>
+    android:gravity="center_horizontal"
+    tools:context=".MainActivity">
 
     <ImageView
-        android:id="@+id/imageView"
+        android:id="@+id/imageview"
         android:layout_width="200dp"
         android:layout_height="200dp"
-        android:src="@drawable/ic_launcher_foreground"
-        android:contentDescription="Animation Image"
-        android:layout_marginBottom="25dp"/>
+        android:layout_marginTop="40dp"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/myphoto" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:layout_marginTop="30dp"
+        android:orientation="horizontal"
+        android:weightSum="3">
 
         <Button
-            android:id="@+id/moveButton"
+            android:id="@+id/blink"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_margin="5dp"
             android:layout_weight="1"
-            android:text="Move"
-            android:backgroundTint="#455A64"
-            android:textColor="#FFFFFF"/>
+            android:text="BLINK" />
 
         <Button
-            android:id="@+id/blinkButton"
+            android:id="@+id/rotate"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_margin="5dp"
             android:layout_weight="1"
-            android:text="Blink"
-            android:backgroundTint="#455A64"
-            android:textColor="#FFFFFF"/>
+            android:text="ROTATE" />
+
+        <Button
+            android:id="@+id/fade"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:layout_weight="1"
+            android:text="FADE" />
+
     </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:layout_marginTop="20dp"
+        android:orientation="horizontal"
+        android:weightSum="3">
 
         <Button
-            android:id="@+id/fadeButton"
+            android:id="@+id/move"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_margin="5dp"
             android:layout_weight="1"
-            android:text="Fade"
-            android:backgroundTint="#455A64"
-            android:textColor="#FFFFFF"/>
+            android:text="MOVE" />
 
         <Button
-            android:id="@+id/rotateButton"
+            android:id="@+id/slide"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_margin="5dp"
             android:layout_weight="1"
-            android:text="Rotate"
-            android:backgroundTint="#455A64"
-            android:textColor="#FFFFFF"/>
+            android:text="SLIDE" />
+
+        <Button
+            android:id="@+id/zoom"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:layout_weight="1"
+            android:text="ZOOM" />
+
     </LinearLayout>
 
-    <LinearLayout
+    <Button
+        android:id="@+id/stop"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
-
-        <Button
-            android:id="@+id/zoomButton"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Zoom"
-            android:backgroundTint="#455A64"
-            android:textColor="#FFFFFF"/>
-
-        <Button
-            android:id="@+id/slideButton"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Slide"
-            android:backgroundTint="#455A64"
-            android:textColor="#FFFFFF"/>
-    </LinearLayout>
+        android:layout_marginLeft="30dp"
+        android:layout_marginTop="30dp"
+        android:layout_marginRight="30dp"
+        android:text="STOP ANIMATION" />
 
 </LinearLayout>
 ```
 
 ## MainActivity.java:
 ```
-package com.example.graphical;
+
+package com.example.animation;
 
 import android.os.Bundle;
+import android.view.View;
 import android.view.animation.Animation;
-import android.view.animation.TranslateAnimation;
-import android.view.animation.AlphaAnimation;
-import android.view.animation.RotateAnimation;
-import android.view.animation.ScaleAnimation;
+import android.view.animation.AnimationUtils;
 import android.widget.Button;
 import android.widget.ImageView;
-
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
     ImageView imageView;
-    Button moveButton, blinkButton, fadeButton,
-            rotateButton, zoomButton, slideButton;
+    Button blink, rotate, fade, move, slide, zoom, stop;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        imageView = findViewById(R.id.imageView);
-        moveButton = findViewById(R.id.moveButton);
-        blinkButton = findViewById(R.id.blinkButton);
-        fadeButton = findViewById(R.id.fadeButton);
-        rotateButton = findViewById(R.id.rotateButton);
-        zoomButton = findViewById(R.id.zoomButton);
-        slideButton = findViewById(R.id.slideButton);
+        imageView = findViewById(R.id.imageview);
+        blink = findViewById(R.id.blink);
+        rotate = findViewById(R.id.rotate);
+        fade = findViewById(R.id.fade);
+        move = findViewById(R.id.move);
+        slide = findViewById(R.id.slide);
+        zoom = findViewById(R.id.zoom);
+        stop = findViewById(R.id.stop);
 
-        // Move Animation
-        moveButton.setOnClickListener(v -> {
-            TranslateAnimation move = new TranslateAnimation(
-                    0, 300, 0, 0);
-            move.setDuration(1000);
-            move.setRepeatCount(1);
-            move.setRepeatMode(Animation.REVERSE);
-            imageView.startAnimation(move);
-        });
+        createAnimation(blink, R.anim.blink);
+        createAnimation(rotate, R.anim.rotate);
+        createAnimation(fade, R.anim.fade);
+        createAnimation(move, R.anim.move);
+        createAnimation(slide, R.anim.slide);
+        createAnimation(zoom, R.anim.zoom);
 
-        // Blink Animation
-        blinkButton.setOnClickListener(v -> {
-            AlphaAnimation blink = new AlphaAnimation(0, 1);
-            blink.setDuration(500);
-            blink.setRepeatCount(Animation.INFINITE);
-            blink.setRepeatMode(Animation.REVERSE);
-            imageView.startAnimation(blink);
-        });
+        stop.setOnClickListener(v -> imageView.clearAnimation());
+    }
 
-        // Fade Animation
-        fadeButton.setOnClickListener(v -> {
-            AlphaAnimation fade = new AlphaAnimation(1, 0);
-            fade.setDuration(1000);
-            fade.setRepeatCount(1);
-            fade.setRepeatMode(Animation.REVERSE);
-            imageView.startAnimation(fade);
-        });
-
-        // Clockwise Rotation
-        rotateButton.setOnClickListener(v -> {
-            RotateAnimation rotate = new RotateAnimation(
-                    0, 360,
-                    Animation.RELATIVE_TO_SELF, 0.5f,
-                    Animation.RELATIVE_TO_SELF, 0.5f);
-            rotate.setDuration(1000);
-            rotate.setRepeatCount(1);
-            imageView.startAnimation(rotate);
-        });
-
-        // Zoom Animation
-        zoomButton.setOnClickListener(v -> {
-            ScaleAnimation zoom = new ScaleAnimation(
-                    1, 2, 1, 2,
-                    Animation.RELATIVE_TO_SELF, 0.5f,
-                    Animation.RELATIVE_TO_SELF, 0.5f);
-            zoom.setDuration(1000);
-            zoom.setRepeatCount(1);
-            zoom.setRepeatMode(Animation.REVERSE);
-            imageView.startAnimation(zoom);
-        });
-
-        // Slide Animation
-        slideButton.setOnClickListener(v -> {
-            TranslateAnimation slide = new TranslateAnimation(
-                    Animation.RELATIVE_TO_PARENT, 1,
-                    Animation.RELATIVE_TO_PARENT, 0,
-                    0, 0, 0, 0);
-            slide.setDuration(1000);
-            imageView.startAnimation(slide);
+    private void createAnimation(View view, int animResId) {
+        view.setOnClickListener(v -> {
+            Animation animation = AnimationUtils.loadAnimation(
+                    MainActivity.this, animResId);
+            imageView.startAnimation(animation);
         });
     }
 }
 ```
+blink.xml:
+```
+<?xml version="1.0" encoding="utf-8"?>
+<set xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <alpha
+        android:fromAlpha="0.0"
+        android:toAlpha="1.0"
+        android:interpolator="@android:anim/accelerate_interpolator"
+        android:duration="500"
+        android:repeatMode="reverse"
+        android:repeatCount="infinite" />
+
+</set>
+```
+fade.xml:
+```
+<?xml version="1.0" encoding="utf-8"?>
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:anim/accelerate_interpolator">
+
+    <alpha
+        android:duration="1000"
+        android:fromAlpha="0"
+        android:toAlpha="1" />
+
+    <alpha
+        android:duration="1000"
+        android:fromAlpha="1"
+        android:startOffset="2000"
+        android:toAlpha="0" />
+
+</set>
+```
+move.xml:
+```
+<?xml version="1.0" encoding="utf-8"?>
+<set
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:anim/linear_interpolator"
+    android:fillAfter="true">
+
+    <translate
+        android:fromXDelta="0%p"
+        android:toXDelta="75%p"
+        android:duration="700" />
+
+</set>
+```
+rotate.xml:
+```
+<?xml version="1.0" encoding="utf-8"?>
+<set xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <rotate
+        android:duration="6000"
+        android:fromDegrees="0"
+        android:pivotX="50%"
+        android:pivotY="50%"
+        android:toDegrees="360" />
+
+    <rotate
+        android:duration="6000"
+        android:fromDegrees="360"
+        android:pivotX="50%"
+        android:pivotY="50%"
+        android:startOffset="5000"
+        android:toDegrees="0" />
+
+</set>
+```
+slide.xml:
+```
+<?xml version="1.0" encoding="utf-8"?>
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fillAfter="true">
+
+    <scale
+        android:duration="500"
+        android:fromXScale="1.0"
+        android:fromYScale="1.0"
+        android:interpolator="@android:anim/linear_interpolator"
+        android:toXScale="1.0"
+        android:toYScale="0.0" />
+
+</set>
+```
+zoom.xml:
+```
+<?xml version="1.0" encoding="utf-8"?>
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fillAfter="true">
+
+    <scale
+        android:interpolator="@android:anim/linear_interpolator"
+        android:duration="1000"
+        android:fromXScale="1"
+        android:fromYScale="1"
+        android:pivotX="50%"
+        android:pivotY="50%"
+        android:toXScale="2"
+        android:toYScale="2"/>
+
+</set>
+```
+string.xml:
+```
+<resources>
+    <string name="app_name">Animation App</string>
+    <string name="blink">BLINK</string>
+    <string name="clockwise">ROTATE</string>
+    <string name="fade">FADE</string>
+    <string name="move">MOVE</string>
+    <string name="slide">SLIDE</string>
+    <string name="zoom">ZOOM</string>
+    <string name="stop_animation">STOP ANIMATION</string>
+</resources>
+```
 
 ## OUTPUT
 ## Move
-<img width="1917" height="1017" alt="Screenshot 2026-11-24 203012" src="https://github.com/user-attachments/assets/2b36e4ba-c249-4673-9fc3-8b3cfe962042" />
+<img width="1917" height="1077" alt="Screenshot 2026-12-01 191649" src="https://github.com/user-attachments/assets/57925231-2b72-4b7e-b78d-93558d129b92" />
+
 
 ## Blink
-<img width="1917" height="1077" alt="Screenshot 2026-11-24 203042" src="https://github.com/user-attachments/assets/e1ccaa5a-5097-4c80-8061-5d37b2b7c0dc" />
+<img width="1917" height="1076" alt="Screenshot 2026-12-01 191551" src="https://github.com/user-attachments/assets/21a9d849-474e-413f-bb90-2d84891697f3" />
 
 ## Fade
-<img width="1917" height="1078" alt="Screenshot 2026-11-24 203054" src="https://github.com/user-attachments/assets/98e2b627-a9d8-4f2f-951d-17fa50ef0157" />
+<img width="1917" height="1078" alt="Screenshot 2026-12-01 191632" src="https://github.com/user-attachments/assets/a19753ff-d72d-44b3-b5c6-e6a24775a570" />
 
 ## Rotate
-<img width="1917" height="1077" alt="Screenshot 2026-11-24 203102" src="https://github.com/user-attachments/assets/66542e2b-0185-461a-aa35-cdfce8ad126c" />
+<img width="1917" height="1078" alt="Screenshot 2026-12-01 191603" src="https://github.com/user-attachments/assets/2fc8327d-748a-4757-8c7c-f532f9e06a59" />
 
 ## Zoom
-<img width="1917" height="1075" alt="Screenshot 2026-11-24 203114" src="https://github.com/user-attachments/assets/8e1e19d9-bba5-4a8f-a4bb-30d9ef91b83e" />
+<img width="1917" height="1078" alt="Screenshot 2026-12-01 191715" src="https://github.com/user-attachments/assets/1284e3cb-80ec-4734-8cb5-4388cedfd9a7" />
 
 ## Slide
-<img width="1917" height="1078" alt="Screenshot 2026-11-24 203134" src="https://github.com/user-attachments/assets/df944b58-2bc1-4402-8a75-4f8c0e57671e" />
+<img width="1917" height="1078" alt="Screenshot 2026-12-01 191706" src="https://github.com/user-attachments/assets/b0169258-5f73-4efc-bab6-62a1f3963b6f" />
 
 ## Execution
-
-
-
-https://github.com/user-attachments/assets/c674a5a5-7f6a-416c-8bf3-0369692859ff
 
 
 
