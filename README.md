@@ -1,3 +1,5 @@
+
+
 # Ex.No: 6 Develop a application to add animations to ImageView,Move,blink,fade,clockwise,zoom,slide operations are perform in android studio.
 
 
@@ -325,6 +327,7 @@ string.xml:
 ## Execution
 
 
+https://github.com/user-attachments/assets/cbb36370-d6c4-4283-95d2-ecb270717e56
 
 
 
